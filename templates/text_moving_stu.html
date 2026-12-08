@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Models</title>
+ 
+    <style>
+        .card {
+            background-color: white;
+            color: red;
+            border: 3px solid yellowgreen;
+            width: 300px;
+            height: 200px;
+            text-align: center;
+            padding: 15px;
+            margin: 10px;
+        }
+ 
+        #main {
+            border: 10px solid burlywood;
+        }
+ 
+        .container {
+            background-color: rgb(37, 117, 38);
+            display: flex;
+            flex-wrap: wrap;
+        }
+ 
+        /* Keeps the heading and name beside each other */
+        .card-details {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+ 
+        /* ADDED: Keeps moving text inside the card */
+        .moving-text {
+            overflow: hidden;
+        }
+ 
+        /* ADDED: Applies the moving animation */
+        .moving-text p {
+            width: max-content;
+            padding-left: 100%;
+            animation: moveText 6s linear infinite;
+        }
+ 
+        /* ADDED: Moves text from right to left */
+        @keyframes moveText {
+            from {
+                transform: translateX(0);
+            }
+ 
+            to {
+                transform: translateX(-100%);
+            }
+        }
+ 
+        /* ADDED: Pauses moving text when you hover over it */
+        .moving-text:hover p {
+            animation-play-state: paused;
+        }
+</style>
+</head>
+ 
+<body>
+ 
+    <div class="container">
+ 
+        <div class="card">
+<div class="card-details">
+<h2>Student Card</h2>
+<p>Name: Nelson</p>
+</div>
+ 
+            <!-- ADDED: Moving text for Nelson -->
+<div class="moving-text">
+<p>Welcome, Nelson!</p>
+</div>
+</div>
+ 
+        <div class="card">
+<div class="card-details">
+<h2>Student Card</h2>
+<p>Name: Danny</p>
+</div>
+ 
+            <!-- ADDED: Moving text for Danny -->
+<div class="moving-text">
+<p>Welcome, Danny!</p>
+</div>
+</div>
+ 
+        <div class="card" id="main">
+<div class="card-details">
+<h2>Student Card</h2>
+<p>Name: John</p>
+</div>
+ 
+            <!-- ADDED: Moving text for John -->
+<div class="moving-text">
+<p>Welcome, John!</p>
+</div>
+</div>
+ 
+    </div>
+ 
+</body>
+ 
+</html>

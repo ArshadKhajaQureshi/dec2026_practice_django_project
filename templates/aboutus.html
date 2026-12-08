@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>First Page</title>
+</head>
+
+<body>
+    <!-- information about your page which u want to display on the page -->
+    <div>
+        This is the home page of my website.
+    </div>
+
+    <div>
+        I am learning HTML and this is my first page.
+    </div>
+
+    <div>
+        I will be adding more content to this page as I learn more about HTML.
+    </div>
+
+
+{% for n in servicesData %}
+    <div>
+        <h4>{{n.service_icon}}</h4>
+        <h4>{{n.service_title}}</h4>
+        <h4>{{n.service_des}}</h4>
+    </div>
+    {% endfor %}
+
+</body>
+
+
+
+
+
+</html>

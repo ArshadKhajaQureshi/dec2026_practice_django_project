@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Keyframes Animation</title>
+
+    <style>
+        /* Main container */
+        .container {
+            display: flex;
+            background-color: aqua;
+            width: 900px;
+            height: 600px;
+            border: 2px solid red;
+
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The box */
+        .box {
+            display: flex;
+            background-color: blueviolet;
+            border: 3px solid white;
+            width: 300px;
+            height: 200px;
+
+            align-items: center;
+            justify-content: center;
+
+            /* Start the animation automatically */
+            /* animation: rotateBox 3s ease forwards ; */
+             animation: rotateBox 3s ease ;
+        }
+
+        /* Define the animation stages */
+        @keyframes rotateBox {
+
+            /* Starting state */
+            from {
+                transform: rotate(0deg);
+            }
+
+            /* Ending state */
+            to {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="box">
+            One box
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+<!-- How does this work?
+- @keyframes rotateBox defines the starting and ending rotation.
+- animation: rotateBox 3s ease forwards starts the animation automatically.
+- 3s means the rotation takes three seconds.
+- ease controls the animation's speed curve.
+- forwards keeps the box at its final 90° rotation after the animation finishes. -->

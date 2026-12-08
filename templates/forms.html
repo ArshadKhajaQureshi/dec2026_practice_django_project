@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} </title>
+<link rel="stylesheet" href="{% static 'css/mycheckbox.css'%}">
+
+</head>
+
+<body>
+    
+    <h1 id="demo">here is the form</h1>
+    <h2 id="mymain"></h2>
+    <form action="{% url 'about-us'  %}">
+        <div>
+            <label for="Firstname">First Name</label>
+            <input type="text" id="Firstname" name="Firstname">
+        </div>
+
+        <br><br>
+        <div>
+            <label for="lastname">Last name</label>
+            <input type="text" id="lastname" name="surname">
+        </div>
+
+        <br>
+
+        <div>
+            <label for="email">Email</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <input type="email" id="email" name="email_id">
+        </div>
+
+        <div>
+            <label for="DOB">Date of birth</label>
+            <input type="date" id="DOB" name="DateofBirth">
+        </div>
+
+        <div>
+            <input type="checkbox" id="agree" name="agree">
+            <label for="agree">I agree to the terms</label>
+        </div>
+
+        <div>
+
+            <input type="submit" value="Save" class="btn">
+        </div>
+
+    </form>
+
+<br><br>
+    <div>
+        {{mydata}}
+    </div>
+    <script src="{% static 'js/myscript2.js' %}"></script>
+</body>
+
+</html>

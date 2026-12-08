@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid</title>
+
+    <style>
+        .container {
+            display: flex;
+            background-color: aqua;
+            width: 900px;
+            height: 600px;
+            border: 2px solid red;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box {
+            display: flex;
+            background-color: blueviolet;
+            border: 3px solid white;
+            width: 300px;
+            height: 200px;
+            align-items: center;
+            justify-content: center;
+            transition-property: transform;
+            transition-duration: 3s;
+
+
+
+        }
+
+        .box:hover {
+
+
+            transform: rotate(90deg);
+        }
+    </style>
+    <!-- transition-property: transform tells the browser to animate changes to the transform property. -->
+    <!-- transition-duration: 3s makes the rotation take three seconds -->
+    <!-- .box:hover applies rotate(90deg) when you hover over the box. -->
+
+
+    <!-- Important: The transition does not start the rotation by itself. It makes the change smooth when the
+      transform value changes -->
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="box">
+            one box
+        </div>
+    </div>
+</body>
+
+</html>
+
+
+<!-- 
+. Your approach — Transition inside :hover
+.box {
+    background-color: blueviolet;
+    width: 300px;
+    height: 200px;
+}
+
+.box:hover {
+    transition-property: transform;
+    transition-duration: 2s;
+    transform: rotate(90deg);
+}
+
+
+What happens?
+- When you hover over the box, it rotates to 90°. However, the transition is defined only in the hover state, so the rotation may happen instantly or behave inconsistently when the mouse leaves.
+- When you move the mouse away, the box returns to its original position, but that return transition is not defined on the normal state.
+2. Recommended approach — Transition inside .box -->

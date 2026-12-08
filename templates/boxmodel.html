@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>box models</title>
+
+    <style>
+        .card {
+            background-color: blue;
+            color: red;
+            border: 3px solid yellowgreen;
+            width: 300px;
+            height: 200px;
+            /* text-align: right; */
+            padding: 5px;
+            margin: 10px;
+        }
+
+        #main {
+            border: 10px solid burlywood;
+        }
+
+        .container {
+            background-color: rgb(189, 12, 12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 1000px;
+            height: 700px;
+
+        }
+
+        .card  h2{
+            /* text-align: right; */
+            /* transform: translateX(50px); */
+
+            animation:move1 3s ease-in infinite; 
+            /* animation name is move */
+            /* how long 3s */
+            /* which type ease-in */
+            /* how often it repeats infinite */
+
+        }
+
+        /* tells the browser what is changing during the animation */
+        @keyframes move1{
+            0%{
+                  transform: translateX(0px);
+            }
+               25% {
+        transform: translateX(+200px);
+    }
+
+    50%{
+         transform: translateY(+0px);
+    }
+
+    75%{
+        transform: translateY(+100px);
+    }
+
+    100%{
+          transform: translateY(+0px);
+    }
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+
+        <div class="card">
+            <h2>Student Card</h2>
+            <p>Name: Nelson</p>
+        </div>
+
+
+        <div class="card">
+            <h2>Student Card</h2>
+            <p>Name: Danny</p>
+        </div>
+
+        <div class="card" id="main">
+            <h2>Student Card</h2>
+            <p>Name: John</p>
+        </div>
+
+    </div>
+</body>
+
+</html>
+<!-- 
+Yes, but there is one important difference: transform moves or changes an element, while @keyframes 
+defines how an animation progresses over time. They are often used together.
+1. transform alone — moves the element
+.card p {
+    transform: translateX(50px);
+}
+This moves the paragraph 50 pixels to the right immediately. It is not an animation by itself.
+
+
+2. transform + transition — animates a change
+.card p {
+    transition: transform 2s ease;
+}
+
+.card p:hover {
+    transform: translateX(50px);
+} -->
+
+
+<!-- 3. transform + @keyframes — controls animation stages -->
+<!-- .card p {
+    animation: moveRight 2s ease-in-out infinite alternate;
+}
+
+@keyframes moveRight {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100px);
+    }
+}  -->

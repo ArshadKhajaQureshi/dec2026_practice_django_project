@@ -1,0 +1,145 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Css transition</title>
+    <style>
+        #box{
+            display: flex;
+            height: 200px;
+            width: 200px;
+            justify-content: center;
+            background-color: aqua;
+            align-items: center;
+            align-content: center;
+            /* align-content: center; will make the spacing proper */
+
+            /* transition-property: background-color;
+            transition-duration: 2s;
+            transition-timing-function: ease-in;
+            transition-delay: 2s; */
+            /* the four lines commented above can be done in a single line using short hand property as shown */
+            /* transition: background-color 2s ease-in 2s; */
+
+            transition: all 5s ease-in 3s; 
+            /* all --> all the property we want to change like background color, heigtht, border-radiyus etc */
+            /* 2s --> time duration of the animation */
+            /* ease-in is the type of animation */
+            /*  1s is the delay ...after how much time after hovering the animation should start*/
+
+        }
+        #box:hover{
+            background-color: yellowgreen;
+            height:400px;
+            width: 300px;
+            border-radius: 100px;
+            font-size: 29px;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <h3>this is css Transition</h3>
+        <div class="container">
+        <div id="box">This is my box</div>
+        </div>
+    
+</body>
+</html>
+
+
+
+<!-- You do not need to specify transform when you want to animate other CSS properties. In your example, transition: all 1s ease-in 1s; tells the browser to animate changes to all supported CSS properties that change between the normal and hover states.
+
+Let's understand your exact code.
+1. How your transition works
+#box {
+    transition: all 1s ease-in 1s;
+}
+
+#box:hover {
+    background-color: yellowgreen;
+    height: 400px;
+    width: 300px;
+    border-radius: 100px;
+    font-size: 29px;
+}
+
+
+When you hover over the box, the browser detects changes to these properties:
+Property	Normal state	Hover state	Effect
+background-color	Aqua	Yellow-green	Color changes gradually
+height	200px	400px	Box grows vertically
+width	200px	300px	Box grows horizontally
+border-radius	Default (0)	100px	Corners become rounded
+font-size	Browser default	29px	Text becomes larger
+
+All these changes are animated because you specified all.
+2. What does transition: all 1s ease-in 1s mean?
+all
+
+Which properties?
+
+All eligible properties whose values change, such as width, height, color, and border radius.
+
+
+
+1s
+
+Duration
+
+Each property takes one second to transition.
+
+
+
+ease-in
+
+Timing function
+
+The transition starts slowly and accelerates.
+
+
+
+1s
+
+Delay
+
+The transition waits one second before starting.
+
+
+
+3. Do you need transform?
+No. It depends on what you want to animate.
+
+Example A — Animate size and color
+#box {
+    transition: all 1s ease;
+}
+
+#box:hover {
+    width: 300px;
+    background-color: yellow;
+}
+
+
+No transform is required.
+
+Example B — Rotate the box
+#box {
+    transition: transform 1s ease;
+}
+
+#box:hover {
+    transform: rotate(90deg);
+}
+
+
+Here, transform must be specified in the hover rule because rotation is the property you want to change. -->
+
+
+<!-- 
+Also, because your transition has a one-second delay, the animation starts one second after hovering. When you move the pointer away, the transition applies in reverse, including the delay.
+
+Final takeaway: transition does not automatically mean hover. It animates a change in CSS values. In your example, :hover triggers the change, and transition: all 1s ease-in 1s controls how the change happens. -->

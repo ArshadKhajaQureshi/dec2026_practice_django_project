@@ -1,0 +1,1 @@
+document.getElementById("demo").innerHTML= "Use me for addition"

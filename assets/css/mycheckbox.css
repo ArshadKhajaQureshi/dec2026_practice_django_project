@@ -1,0 +1,18 @@
+
+
+        input:checked+label {
+            color: green;
+            font-weight: bold;
+        }
+
+        .btn:hover{
+            background-color: blueviolet;
+        }
+
+        .btn{
+            transition: background-color 1s;
+        }
+   
+            /* input select the input element
+    :checked match the checkbox when it is selected
+    + label select the label for applying the style */
